@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the AI educational chatbot system integrated into the HealthGuard AI Education page. The chatbot provides pregnancy-related education, nutrition advice, exercise guidance, and general wellness information using LangChain and OpenAI GPT-4.
+This document describes the AI educational chatbot system integrated into the HealthGuard AI Education page. The chatbot provides pregnancy-related education, nutrition advice, exercise guidance, and general wellness information using Google Gemini through the application's server-side AI agent.
 
 ## Features
 
@@ -34,7 +34,7 @@ This document describes the AI educational chatbot system integrated into the He
 ### Core Components
 
 #### 1. Chat Agent (`lib/chatAgent.ts`)
-- **LangChain Integration**: Uses OpenAI GPT-4 with structured output
+- **Gemini Integration**: Uses Google Gemini (`GEMINI_API_KEY`) through the application AI agent
 - **RAG Implementation**: Retrieves relevant knowledge from pregnancy database
 - **Safety Integration**: Incorporates safety guardrails and emergency detection
 - **Streaming Support**: Real-time response generation
@@ -144,7 +144,10 @@ const EMERGENCY_KEYWORDS = [
 
 ### Environment Variables
 ```bash
-VITE_OPENAI_API_KEY=your_openai_api_key_here
+GEMINI_API_KEY=your_gemini_api_key
+
+# Optional: used only by POST /api/test-simple/route.ts
+OPENAI_API_KEY=your_openai_api_key
 ```
 
 ### Dependencies
@@ -197,13 +200,13 @@ VITE_OPENAI_API_KEY=your_openai_api_key_here
 ### Common Issues
 
 1. **Chat not loading**:
-   - Check OpenAI API key configuration
+   - Check that `GEMINI_API_KEY` is configured on the server
    - Verify network connectivity
    - Check browser console for errors
 
 2. **Responses not streaming**:
-   - Verify LangChain streaming configuration
-   - Check OpenAI API limits
+   - Verify the Gemini API configuration and server logs
+   - Check Google AI Studio quota and API limits
    - Review error logs
 
 3. **Safety alerts not triggering**:
