@@ -245,7 +245,7 @@ Note that `useRealtimeVitalSigns` also subscribes to `vital_signs`, though it fi
 | `DEMO_SEED_KEY` | Optional | Bearer token required by `POST /api/seed-demo-data` when `NODE_ENV !== 'development'`. |
 
 > [!WARNING]
- > Do **not** store secret API keys in `NEXT_PUBLIC_*` variables. The chatbot test route uses the server-side `GEMINI_API_KEY`; `OPENAI_API_KEY` is only used by `POST /api/test-simple`.
+> Do **not** store secret API keys in `NEXT_PUBLIC_*` variables. The chatbot test route uses the server-side `GEMINI_API_KEY`; `OPENAI_API_KEY` is only used by `POST /api/test-simple`.
 
 ## Database Setup
 
