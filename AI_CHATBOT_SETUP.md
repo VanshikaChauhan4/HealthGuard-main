@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document describes the AI educational chatbot system integrated into the HealthGuard AI Education page. The chatbot provides pregnancy-related education, nutrition advice, exercise guidance, and general wellness information using Google Gemini through the application's server-side AI agent.
+This document describes the AI educational chatbot system integrated into the HealthGuard AI Education page. The chatbot provides pregnancy-related education, nutrition advice, exercise guidance, and general wellness information using Google Gemini. The current chat flow imports the AI agent from the client-side chat hook (`lib/hooks/useChat.ts` → `lib/chatAgent.ts`). The `/api/test-ai` endpoint also uses the configured Gemini API key. Moving the UI chat flow to server-side handling is tracked separately in Issue #8.
 
 ## Features
 
@@ -34,10 +34,12 @@ This document describes the AI educational chatbot system integrated into the He
 ### Core Components
 
 #### 1. Chat Agent (`lib/chatAgent.ts`)
-- **Gemini Integration**: Uses Google Gemini (`GEMINI_API_KEY`) through the application AI agent
-- **RAG Implementation**: Retrieves relevant knowledge from pregnancy database
-- **Safety Integration**: Incorporates safety guardrails and emergency detection
-- **Gemini Support**: Uses the configured Google Gemini model.
+- **Gemini Integration**: Uses Google Gemini with the `GEMINI_API_KEY` environment variable.
+- **Current Integration**: Imported by `lib/hooks/useChat.ts` for the current chat flow.
+- **RAG Implementation**: Retrieves relevant knowledge from the pregnancy database.
+- **Safety Integration**: Incorporates safety guardrails and emergency detection.
+
+The current client-side import is documented for transparency. Moving the UI chat flow to server-side handling is tracked in Issue #8.
 
 #### 2. Safety Guardrails (`lib/safetyGuardrails.ts`)
 - **Emergency Detection**: Identifies critical medical situations
@@ -143,14 +145,17 @@ const EMERGENCY_KEYWORDS = [
 ## Configuration
 
 ### Environment Variables
+
 ```bash
+# Google Gemini API key
 GEMINI_API_KEY=your_gemini_api_key
 
-# Optional: used only by POST /api/test-simple/route.ts
+# Optional: used only by the POST /api/test-simple endpoint
 OPENAI_API_KEY=your_openai_api_key
 ```
 
 ### Dependencies
+
 ```json
 {
   "langchain": "^0.2.11",
